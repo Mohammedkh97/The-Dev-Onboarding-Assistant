@@ -1,0 +1,27 @@
+# ============================================================
+# Dev-Onboarding RAG Agent — Requirements
+# Phases 1-6: Ingestion · Embedding · Agent · UI
+# ============================================================
+
+# ── Core LangChain ──────────────────────────────────────────
+langchain>=0.2.16,<0.4
+langchain-openai>=0.1.23,<0.3        # GPT-4o + text-embedding-3-small
+langchain-community>=0.2.16,<0.4     # DirectoryLoader, tools, etc.
+
+# ── Vector Database ─────────────────────────────────────────
+langchain-chroma>=0.2                 # LangChain ↔ ChromaDB integration
+chromadb>=1.0                         # ChromaDB 1.x (Python 3.14 support)
+
+# ── Document Loaders ────────────────────────────────────────
+pypdf>=4.3,<5                         # PDF text extraction
+
+# ── Agent Tools ─────────────────────────────────────────────
+tavily-python>=0.3.3,<0.5            # Web search tool (optional)
+langchain-tavily>=0.1.0,<0.2         # LangChain wrapper for Tavily
+
+# ── Streamlit UI ────────────────────────────────────────────
+streamlit>=1.37,<2                    # Chat interface
+
+# ── Utilities ───────────────────────────────────────────────
+tiktoken>=0.7,<1                      # Token counting for chunk sizing
+python-dotenv>=1.0,<2                 # .env key management
