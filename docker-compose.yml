@@ -1,0 +1,16 @@
+services:
+  dev-onboarding-assistant:
+    build: .
+    container_name: dev_onboarding_assistant
+    ports:
+      - "8501:8501"
+    volumes:
+      # Mount the current directory to /app for local development,
+      # avoiding the need to rebuild the image on every code change.
+      - .:/app
+      # Ensure chroma_db is mapped cleanly if using bind mounts, or just let it live in /app
+    environment:
+      - PYTHONUNBUFFERED=1
+    env_file:
+      - .env
+    restart: unless-stopped
